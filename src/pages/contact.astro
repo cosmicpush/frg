@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'मुखपृष्ठ', path: '/' },
+  { name: 'संपर्क', path: '/contact' },
+];
+---
+<BaseLayout
+  title="संपर्क"
+  description={`${SITE.name} से संपर्क करें — कहानी सुझाव, सहयोग या प्रतिक्रिया के लिए हमें ईमेल करें।`}
+  path="/contact"
+  schema={breadcrumbSchema(crumbs)}
+>
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-14">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-5 font-display text-4xl sm:text-5xl font-semibold">संपर्क</h1>
+    <div class="prose-editorial mt-8">
+      <p>
+        हमें आपसे सुनना अच्छा लगेगा। कहानी के सुझाव, प्रेस आमंत्रण, सहयोग या प्रतिक्रिया — किसी भी विषय पर
+        नीचे दिए ईमेल पर लिखें।
+      </p>
+    </div>
+    <div class="mt-8 rounded-sm border border-line bg-paper-2 p-6 font-sans">
+      <p class="text-xs uppercase tracking-[0.05em] text-muted">ईमेल</p>
+      <a href={`mailto:${SITE.email}`} class="mt-1 block text-lg text-accent link-underline">{SITE.email}</a>
+      <p class="mt-4 text-sm text-muted">हम आम तौर पर कुछ कार्यदिवसों में उत्तर देने की कोशिश करते हैं।</p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,116 @@
+/* Self-hosted fonts (no external requests). Latin display = Playfair; Devanagari = Noto. */
+@import '@fontsource-variable/playfair-display';
+@import '@fontsource/noto-serif-devanagari/400.css';
+@import '@fontsource/noto-serif-devanagari/500.css';
+@import '@fontsource/noto-serif-devanagari/600.css';
+@import '@fontsource/noto-serif-devanagari/700.css';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/500.css';
+@import '@fontsource/noto-sans-devanagari/600.css';
+@import '@fontsource/noto-sans-devanagari/700.css';
+
+@import 'tailwindcss';
+
+@theme {
+  /* Palette — warm paper, near-black ink, a single wine accent. WCAG-AA on paper. */
+  --color-paper: #faf7f2;
+  --color-paper-2: #f2ede4;
+  --color-ink: #1b1a18;
+  --color-ink-soft: #4a4741;
+  --color-muted: #6f6a62;
+  --color-line: #ded7ca;
+  --color-accent: #8a1f3d;
+  --color-accent-soft: #b04a63;
+
+  /* Type. Latin brand names render in Playfair; Devanagari falls to Noto. */
+  --font-display: 'Playfair Display Variable', 'Noto Serif Devanagari', Georgia, serif;
+  --font-serif: 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+
+  --breakpoint-xs: 30rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+    background: var(--color-paper);
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  /* Visible keyboard focus everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  /* Editorial reading column for article body. */
+  .prose-editorial {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.85;
+    color: var(--color-ink-soft);
+  }
+  .prose-editorial p {
+    margin-block: 1.15em;
+  }
+  .prose-editorial > p:first-child::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 3.6em;
+    line-height: 0.78;
+    padding-inline-end: 0.08em;
+    padding-block-start: 0.04em;
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

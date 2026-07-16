@@ -1,0 +1,15 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# generated (rebuilt by scripts/prepare-data.mjs on prebuild/predev)
+src/data/articles.json
+src/assets/fashion/
+
+# env & os
+.env
+.env.*
+.DS_Store

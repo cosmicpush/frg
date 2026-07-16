@@ -1,0 +1,202 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleImage from '../components/ArticleImage.astro';
+import AuthorByline from '../components/AuthorByline.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import TagPill from '../components/TagPill.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getSortedArticles, metaDescription } from '../lib/articles';
+import { resolveImage } from '../lib/images';
+import { articleSchema, breadcrumbSchema } from '../lib/schema';
+import { absUrl, SITE } from '../lib/site';
+
+export async function getStaticPaths() {
+  const articles = await getSortedArticles();
+  return articles.map((article, i) => ({
+    params: { slug: article.id },
+    props: {
+      article,
+      prev: articles[i - 1] ?? null, // newer
+      next: articles[i + 1] ?? null, // older
+    },
+  }));
+}
+
+const { article, prev, next } = Astro.props;
+const { data } = article;
+const path = `/${article.id}`;
+
+const lead = data.images[0];
+const pool = data.images.slice(1);
+
+// Interleave one image after every couple of paragraphs; the rest form a gallery.
+const GAP = 2;
+type Block = { type: 'p'; text: string } | { type: 'img'; filename: string; n: number };
+const blocks: Block[] = [];
+let pi = 0;
+data.body.forEach((text, i) => {
+  blocks.push({ type: 'p', text });
+  if ((i + 1) % GAP === 0 && pi < pool.length) {
+    blocks.push({ type: 'img', filename: pool[pi], n: pi + 2 });
+    pi++;
+  }
+});
+const gallery = pool.slice(pi);
+
+const description = metaDescription(data.standfirst);
+const primaryTag = data.tags[0];
+
+// Optimized absolute image URL for OG + JSON-LD (schema wants a real, crawlable URL).
+const ogResolved = await getImage({
+  src: resolveImage(lead),
+  width: 1200,
+  format: 'jpeg',
+});
+const ogImage = absUrl(ogResolved.src);
+
+const crumbs = [
+  { name: 'मुखपृष्ठ', path: '/' },
+  ...(primaryTag ? [{ name: primaryTag.label, path: `/tags/${primaryTag.slug}` }] : []),
+  { name: data.title, path },
+];
+
+const schema = [
+  articleSchema({
+    title: data.title,
+    description,
+    path,
+    datePublished: data.date.toISOString(),
+    authorName: data.author,
+    authorSlug: data.authorSlug,
+    images: [ogImage],
+    section: primaryTag?.label,
+  }),
+  breadcrumbSchema(crumbs),
+];
+---
+<BaseLayout
+  title={data.title}
+  description={description}
+  path={path}
+  type="article"
+  image={ogImage}
+  publishedTime={data.date.toISOString()}
+  author={data.author}
+  schema={schema}
+>
+  <article>
+    <!-- Header -->
+    <header class="mx-auto max-w-3xl px-4 sm:px-6 pt-8 sm:pt-12">
+      <Breadcrumbs crumbs={crumbs} />
+      {primaryTag && (
+        <a href={`/tags/${primaryTag.slug}`} class="mt-5 inline-block font-sans text-xs uppercase tracking-[0.05em] text-accent hover:text-accent-soft">
+          {primaryTag.label}
+        </a>
+      )}
+      <h1 class="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-[1.1]">
+        {data.title}
+      </h1>
+      <p class="mt-5 font-serif text-lg sm:text-xl text-ink-soft leading-relaxed">
+        {data.standfirst}
+      </p>
+      <div class="mt-6 border-t border-line pt-5">
+        <AuthorByline
+          authorSlug={data.authorSlug}
+          authorName={data.author}
+          date={data.date}
+          dateLabel={data.dateLabel}
+        />
+      </div>
+    </header>
+
+    <!-- Lead image (LCP) -->
+    {lead && (
+      <figure class="mx-auto max-w-5xl px-4 sm:px-6 mt-8 sm:mt-10">
+        <ArticleImage
+          filename={lead}
+          alt={`${data.title} — मुख्य छवि`}
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1024px) 1024px, 100vw"
+          widths={[600, 1024, 1600, 2000]}
+          class="w-full rounded-sm bg-paper-2 object-cover"
+        />
+      </figure>
+    )}
+
+    <!-- Body with interleaved images -->
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 mt-10">
+      <div class="prose-editorial">
+        {blocks.map((b) =>
+          b.type === 'p' ? (
+            <p>{b.text}</p>
+          ) : (
+            <figure class="not-prose my-9 -mx-2 sm:-mx-10">
+              <ArticleImage
+                filename={b.filename}
+                alt={`${data.title} — रूप ${b.n}`}
+                sizes="(min-width: 768px) 720px, 100vw"
+                class="w-full rounded-sm bg-paper-2 object-cover"
+              />
+            </figure>
+          ),
+        )}
+      </div>
+
+      <!-- Tags -->
+      <div class="mt-12 flex flex-wrap gap-2 border-t border-line pt-8">
+        {data.tags.map((t) => <TagPill label={t.label} slug={t.slug} size="sm" />)}
+      </div>
+    </div>
+
+    <!-- Gallery for remaining images -->
+    {gallery.length > 0 && (
+      <section class="mx-auto max-w-5xl px-4 sm:px-6 mt-14">
+        <h2 class="font-display text-2xl font-semibold mb-6">गैलरी</h2>
+        <div class="columns-2 md:columns-3 gap-3 [&>figure]:mb-3">
+          {gallery.map((filename, i) => (
+            <figure class="break-inside-avoid overflow-hidden rounded-sm bg-paper-2">
+              <ArticleImage
+                filename={filename}
+                alt={`${data.title} — रूप ${pi + i + 2}`}
+                sizes="(min-width: 768px) 33vw, 50vw"
+                widths={[300, 500, 800]}
+                class="w-full object-cover"
+              />
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+
+  <!-- Prev / next -->
+  {(prev || next) && (
+    <nav class="mx-auto max-w-5xl px-4 sm:px-6 mt-16 grid gap-8 sm:grid-cols-2 border-t border-line pt-10" aria-label="और लेख">
+      {next ? (
+        <a href={`/${next.id}`} class="group">
+          <span class="font-sans text-xs uppercase tracking-[0.05em] text-muted">पिछला लेख</span>
+          <span class="mt-2 block font-display text-lg font-semibold group-hover:text-accent transition-colors">{next.data.title}</span>
+        </a>
+      ) : <span />}
+      {prev && (
+        <a href={`/${prev.id}`} class="group sm:text-right">
+          <span class="font-sans text-xs uppercase tracking-[0.05em] text-muted">अगला लेख</span>
+          <span class="mt-2 block font-display text-lg font-semibold group-hover:text-accent transition-colors">{prev.data.title}</span>
+        </a>
+      )}
+    </nav>
+  )}
+
+  <!-- More by section -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 mt-20">
+    <h2 class="font-display text-2xl font-semibold mb-8">और पढ़ें</h2>
+    <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {(await getSortedArticles())
+        .filter((a) => a.id !== article.id)
+        .slice(0, 3)
+        .map((a) => <ArticleCard article={a} />)}
+    </div>
+  </section>
+</BaseLayout>

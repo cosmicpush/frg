@@ -1,0 +1,55 @@
+---
+import { SITE } from '../lib/site';
+import { getAllTags, getAuthorsWithArticles } from '../lib/articles';
+
+const tags = (await getAllTags()).slice(0, 10);
+const authors = await getAuthorsWithArticles();
+const year = new Date().getFullYear();
+---
+<footer class="mt-20 border-t border-line bg-paper-2">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-1">
+        <a href="/" class="font-display text-xl font-semibold">FRG <span class="text-accent">Fashion Viewers</span></a>
+        <p class="mt-3 font-serif text-sm text-muted leading-relaxed max-w-xs">{SITE.tagline}</p>
+      </div>
+
+      <nav aria-label="विषय">
+        <h2 class="font-sans text-xs uppercase tracking-[0.05em] text-muted">विषय</h2>
+        <ul class="mt-4 space-y-2 font-sans text-sm">
+          {tags.map((t) => (
+            <li><a href={`/tags/${t.slug}`} class="text-ink-soft hover:text-accent">{t.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="लेखक">
+        <h2 class="font-sans text-xs uppercase tracking-[0.05em] text-muted">लेखक</h2>
+        <ul class="mt-4 space-y-2 font-sans text-sm">
+          {authors.map((a) => (
+            <li><a href={`/authors/${a.slug}`} class="text-ink-soft hover:text-accent">{a.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="साइट">
+        <h2 class="font-sans text-xs uppercase tracking-[0.05em] text-muted">साइट</h2>
+        <ul class="mt-4 space-y-2 font-sans text-sm">
+          <li><a href="/about" class="text-ink-soft hover:text-accent">परिचय</a></li>
+          <li><a href="/contact" class="text-ink-soft hover:text-accent">संपर्क</a></li>
+          <li><a href="/tags" class="text-ink-soft hover:text-accent">सभी विषय</a></li>
+          <li><a href="/rss.xml" class="text-ink-soft hover:text-accent">RSS फ़ीड</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-12 border-t border-line pt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+      <p class="font-sans text-xs text-muted">© {year} {SITE.name}. सर्वाधिकार सुरक्षित।</p>
+      <ul class="flex gap-5 font-sans text-xs text-muted">
+        <li><a href="/privacy" class="hover:text-accent">गोपनीयता नीति</a></li>
+        <li><a href="/terms" class="hover:text-accent">सेवा की शर्तें</a></li>
+        <li><a href="/disclaimer" class="hover:text-accent">अस्वीकरण</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

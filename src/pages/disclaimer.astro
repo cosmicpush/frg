@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'मुखपृष्ठ', path: '/' },
+  { name: 'अस्वीकरण', path: '/disclaimer' },
+];
+const updated = '17 जुलाई 2026';
+---
+<BaseLayout
+  title="अस्वीकरण"
+  description={`${SITE.name} का अस्वीकरण — संपादकीय स्वतंत्रता, ब्रांड नामों और तस्वीरों के उपयोग पर स्पष्टीकरण।`}
+  path="/disclaimer"
+  schema={breadcrumbSchema(crumbs)}
+>
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-14">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-5 font-display text-4xl font-semibold">अस्वीकरण</h1>
+    <p class="mt-2 font-sans text-sm text-muted">अंतिम अद्यतन: {updated}</p>
+    <div class="prose-editorial mt-8">
+      <p>
+        {SITE.name} एक स्वतंत्र संपादकीय प्रकाशन है। यहाँ व्यक्त विचार लेखकों के अपने हैं और किसी ब्रांड,
+        डिज़ाइनर या संस्थान की आधिकारिक राय का प्रतिनिधित्व नहीं करते।
+      </p>
+      <h2>ब्रांड नाम और ट्रेडमार्क</h2>
+      <p>
+        लेखों में उल्लिखित ब्रांड नाम, संग्रह और ट्रेडमार्क उनके संबंधित स्वामियों की संपत्ति हैं। इनका उपयोग
+        केवल पहचान और संपादकीय टिप्पणी के लिए किया गया है, और यह किसी समर्थन या संबद्धता का संकेत नहीं देता।
+      </p>
+      <h2>तस्वीरें</h2>
+      <p>
+        तस्वीरें संबंधित शो, ब्रांड या फ़ोटोग्राफ़रों की हैं और संपादकीय कवरेज के संदर्भ में प्रस्तुत की गई हैं।
+        यदि आप किसी छवि के अधिकारधारक हैं और उसे हटवाना या श्रेय जुड़वाना चाहते हैं, तो हमसे संपर्क करें।
+      </p>
+      <h2>कोई पेशेवर सलाह नहीं</h2>
+      <p>
+        इस वेबसाइट की सामग्री केवल सूचना और मनोरंजन के लिए है, और इसे किसी प्रकार की पेशेवर सलाह के रूप में
+        नहीं लिया जाना चाहिए।
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FRG Fashion Viewers">
+  <rect width="64" height="64" rx="14" fill="#141312"/>
+  <!-- inset editorial hairline frame -->
+  <rect x="5.5" y="5.5" width="53" height="53" rx="10" fill="none" stroke="#b04a63" stroke-width="1" opacity="0.55"/>
+  <!-- serif "F" drawn as paths so it is crisp at any size -->
+  <g fill="#faf7f2">
+    <!-- top serif slab -->
+    <rect x="19" y="15" width="26" height="6.4"/>
+    <!-- stem -->
+    <rect x="27.6" y="15" width="8.4" height="34"/>
+    <!-- middle arm -->
+    <rect x="27.6" y="29.5" width="15.5" height="5.6"/>
+    <!-- bottom serif foot -->
+    <rect x="21.5" y="46.6" width="20.6" height="3.4"/>
+  </g>
+  <!-- accent terminal on the middle arm -->
+  <rect x="43.1" y="29.5" width="4.4" height="5.6" fill="#c76a82"/>
+</svg>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getAuthorsWithArticles } from '../lib/articles';
+import { SITE } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const authors = await getAuthorsWithArticles();
+const crumbs = [
+  { name: 'मुखपृष्ठ', path: '/' },
+  { name: 'परिचय', path: '/about' },
+];
+---
+<BaseLayout
+  title="परिचय"
+  description="FRG Fashion Viewers एक स्वतंत्र फ़ैशन पत्रिका है — कूचर, रनवे, उभरते डिज़ाइनर और सौंदर्य पर गहराई से लिखी गई कहानियाँ।"
+  path="/about"
+  schema={breadcrumbSchema(crumbs)}
+>
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-14">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-5 font-display text-4xl sm:text-5xl font-semibold">परिचय</h1>
+    <div class="prose-editorial mt-8">
+      <p>
+        <strong>{SITE.name}</strong> एक स्वतंत्र फ़ैशन पत्रिका है, जो कूचर, रनवे, उभरते डिज़ाइनरों और
+        सौंदर्य की दुनिया को क़रीब से देखती है। हमारा यक़ीन है कि एक अच्छा परिधान महज़ कपड़ा नहीं, एक कहानी होता है —
+        और हमारी कोशिश उसी कहानी को ठहरकर, संदर्भ के साथ कहने की है।
+      </p>
+      <p>
+        पेरिस ओत कूचर के मंच से लेकर ग्रेजुएशन शो की नई आवाज़ों तक, हम उन क्षणों को दर्ज करते हैं जहाँ शिल्प,
+        संस्कृति और कल्पना आपस में मिलते हैं। हमारी दिलचस्पी रुझानों की दौड़ में कम, और उस बारीक कारीगरी में
+        ज़्यादा है जो समय के साथ टिकती है।
+      </p>
+      <h2>हमारी टीम</h2>
+      <p>{SITE.name} तीन लेखकों की टीम से जन्मी है, जिनकी अलग-अलग निगाहें मिलकर एक पूरी तस्वीर बनाती हैं:</p>
+      <ul>
+        {authors.map((a) => (
+          <li>
+            <a href={`/authors/${a.slug}`} class="text-accent link-underline">{a.name}</a> — {a.role}
+          </li>
+        ))}
+      </ul>
+      <p>
+        कोई सुझाव, कहानी या सहयोग? हमें{' '}
+        <a href="/contact" class="text-accent link-underline">संपर्क पृष्ठ</a> के ज़रिए लिखें।
+      </p>
+    </div>
+  </div>
+</BaseLayout>

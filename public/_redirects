@@ -1,0 +1,2 @@
+# Cloudflare Pages redirects. Canonical host is the apex (non-www).
+https://www.freerandomgenerators.com/* https://freerandomgenerators.com/:splat 301!

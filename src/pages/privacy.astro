@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'मुखपृष्ठ', path: '/' },
+  { name: 'गोपनीयता नीति', path: '/privacy' },
+];
+const updated = '17 जुलाई 2026';
+---
+<BaseLayout
+  title="गोपनीयता नीति"
+  description={`${SITE.name} की गोपनीयता नीति — हम कौन-सा डेटा एकत्र करते हैं और उसका उपयोग कैसे करते हैं।`}
+  path="/privacy"
+  noindex={false}
+  schema={breadcrumbSchema(crumbs)}
+>
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-14">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-5 font-display text-4xl font-semibold">गोपनीयता नीति</h1>
+    <p class="mt-2 font-sans text-sm text-muted">अंतिम अद्यतन: {updated}</p>
+    <div class="prose-editorial mt-8">
+      <p>
+        {SITE.name} ("हम") आपकी निजता का सम्मान करता है। यह नीति बताती है कि जब आप हमारी वेबसाइट पर आते हैं
+        तो कौन-सी जानकारी एकत्र हो सकती है और उसका उपयोग कैसे होता है।
+      </p>
+      <h2>हम कौन-सी जानकारी एकत्र करते हैं</h2>
+      <p>
+        यह एक स्थिर (static) सामग्री वेबसाइट है। हम आपसे सीधे व्यक्तिगत जानकारी नहीं माँगते। हमारा होस्टिंग
+        प्रदाता तकनीकी कारणों (सुरक्षा, प्रदर्शन) से मानक सर्वर लॉग — जैसे IP पता, ब्राउज़र प्रकार और पृष्ठ अनुरोध —
+        दर्ज कर सकता है।
+      </p>
+      <h2>कुकीज़ और एनालिटिक्स</h2>
+      <p>
+        यदि हम भविष्य में एनालिटिक्स या कुकीज़ का उपयोग करते हैं, तो यह नीति तदनुसार अद्यतन की जाएगी।
+        अधिकांश ब्राउज़र आपको कुकीज़ को नियंत्रित या अक्षम करने की सुविधा देते हैं।
+      </p>
+      <h2>बाहरी लिंक</h2>
+      <p>
+        हमारे लेख अन्य वेबसाइटों से लिंक कर सकते हैं। उन साइटों की गोपनीयता प्रथाओं के लिए हम ज़िम्मेदार नहीं हैं।
+      </p>
+      <h2>संपर्क</h2>
+      <p>
+        इस नीति से जुड़े प्रश्नों के लिए हमें <a href={`mailto:${SITE.email}`} class="text-accent link-underline">{SITE.email}</a> पर लिखें।
+      </p>
+    </div>
+  </div>
+</BaseLayout>

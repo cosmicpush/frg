@@ -1,0 +1,19 @@
+---
+interface Props {
+  label: string;
+  slug: string;
+  count?: number;
+  size?: 'sm' | 'md';
+}
+const { label, slug, count, size = 'md' } = Astro.props;
+---
+<a
+  href={`/tags/${slug}`}
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full border border-line bg-paper font-sans text-ink-soft hover:border-accent hover:text-accent transition-colors',
+    size === 'sm' ? 'px-2.5 py-0.5 text-xs' : 'px-3 py-1 text-sm',
+  ]}
+>
+  <span>{label}</span>
+  {count !== undefined && <span class="text-muted">{count}</span>}
+</a>

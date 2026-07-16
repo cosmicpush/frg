@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TagPill from '../../components/TagPill.astro';
+import { getAllTags } from '../../lib/articles';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const tags = await getAllTags();
+const crumbs = [
+  { name: 'मुखपृष्ठ', path: '/' },
+  { name: 'सभी विषय', path: '/tags' },
+];
+---
+<BaseLayout
+  title="सभी विषय"
+  description="FRG Fashion Viewers पर कूचर, रनवे, सौंदर्य, संस्कृति और डिज़ाइन — सभी फ़ैशन विषयों को ब्राउज़ करें।"
+  path="/tags"
+  schema={breadcrumbSchema(crumbs)}
+>
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 py-10 sm:py-14">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-5 font-display text-4xl sm:text-5xl font-semibold">सभी विषय</h1>
+    <p class="mt-3 font-serif text-lg text-ink-soft">रुचि के अनुसार कहानियाँ खोजें।</p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      {tags.map((t) => <TagPill label={t.label} slug={t.slug} count={t.count} />)}
+    </div>
+  </div>
+</BaseLayout>

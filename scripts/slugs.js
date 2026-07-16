@@ -1,0 +1,30 @@
+// Hand-authored, unique, ASCII, keyword-rich URL slugs — keyed by the article `index`
+// in frg-fashion-viewers-data.json. Derived from the Latin brand/show names embedded in
+// each (Hindi) title so URLs stay shareable and SEO-friendly.
+export const SLUGS = {
+  1: 'wansie-ss27-ephemeral-currents',
+  2: 'valentino-qixi-2026',
+  3: 'velvet-purple',
+  4: 'yanina-couture',
+  5: 'viktor-rolf-mirror-milan',
+  6: 'zendaya-law-roach-ange-dress',
+  7: 'haute-couture-paris-july-2026-otherworldly',
+  8: 'haute-couture-paris-july-2026-linear-intentions',
+  9: 'paris-haute-couture-july-2026',
+  10: 'rvdk-fw26-alchemy',
+  11: 'royal-academy-antwerp-graduation-2026',
+  12: 'istituto-marangoni-paris-emerging-voices',
+  13: 'jw-anderson-paris-popup',
+  14: 'manish-malhotra-maa-interview',
+  15: 'rami-al-ali-couture',
+  16: 'peet-dullaert-couture',
+  17: 'serendipity-la-haut',
+  18: 'byfang-flagship-paris-shanghai',
+  19: 'aelis-couture',
+  20: 'viktor-rolf-couture',
+  21: 'franck-sorbier-globe-trotters',
+  22: 'yuima-nakazato-sea-of-fire',
+  23: 'saiid-kobeisy-fw2026',
+  24: 'rafael-pavarotti-color-of-memory',
+  25: 'ashi-a-different-skin',
+};

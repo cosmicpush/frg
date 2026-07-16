@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getSortedArticles } from '../lib/articles';
+
+const latest = (await getSortedArticles()).slice(0, 3);
+---
+<BaseLayout
+  title="पृष्ठ नहीं मिला"
+  description="क्षमा करें, यह पृष्ठ मौजूद नहीं है।"
+  path="/404"
+  noindex={true}
+>
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 py-20 text-center">
+    <p class="font-display text-7xl font-semibold text-accent">404</p>
+    <h1 class="mt-4 font-display text-3xl sm:text-4xl font-semibold">यह पृष्ठ नहीं मिला</h1>
+    <p class="mt-4 font-serif text-lg text-ink-soft">
+      हो सकता है यह हटा दिया गया हो या पता ग़लत हो। नीचे से कुछ पढ़ें या
+      <a href="/" class="text-accent link-underline">मुखपृष्ठ</a> पर लौटें।
+    </p>
+  </div>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pb-16">
+    <h2 class="font-display text-2xl font-semibold mb-8">ताज़ा कहानियाँ</h2>
+    <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {latest.map((a) => <ArticleCard article={a} />)}
+    </div>
+  </section>
+</BaseLayout>

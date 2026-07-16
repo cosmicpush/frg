@@ -1,0 +1,20 @@
+---
+interface Props {
+  crumbs: { name: string; path: string }[];
+}
+const { crumbs } = Astro.props;
+---
+<nav aria-label="ब्रेडक्रम्ब" class="font-sans text-xs text-muted">
+  <ol class="flex flex-wrap items-center gap-1.5">
+    {crumbs.map((c, i) => (
+      <li class="flex items-center gap-1.5">
+        {i < crumbs.length - 1 ? (
+          <a href={c.path} class="hover:text-accent">{c.name}</a>
+        ) : (
+          <span aria-current="page" class="text-ink-soft">{c.name}</span>
+        )}
+        {i < crumbs.length - 1 && <span aria-hidden="true" class="text-line">/</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
